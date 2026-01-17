@@ -38,6 +38,71 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom Cursor */
+    .cursor {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--text-primary);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference;
+    }
+
+    .cursor-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--text-primary);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference;
+    }
+
+    .cursor.hover {
+      transform: translate(-50%, -50%) scale(1.5);
+      border-color: var(--hover-accent);
+    }
+
+    /* Loading Screen */
+    .loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-primary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    .loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-text {
+      font-size: 14px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
     }
 
     /* Typography */
@@ -294,11 +359,29 @@
       border: 1px solid transparent;
       padding: 20px;
       border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .work-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .work-card:hover::before {
+      left: 100%;
     }
 
     .work-card:hover {
       border-color: var(--border-color);
-      transform: translateY(-5px);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
     }
 
     .work-image {
@@ -315,11 +398,11 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: var(--transition);
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .work-card:hover .work-image img {
-      transform: scale(1.05);
+      transform: scale(1.15);
     }
 
     .work-category {
@@ -618,13 +701,68 @@
     /* Smooth scroll reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
+      transform: translateY(50px);
+      transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .reveal.active {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* Smooth scrolling enhancement */
+    html {
+      scroll-padding-top: 100px;
+    }
+
+    /* Nav link underline animation */
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--text-primary);
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Process item hover */
+    .process-item {
+      transition: transform 0.3s ease;
+    }
+
+    .process-item:hover {
+      transform: translateY(-5px);
+    }
+
+    /* Enhanced CTA buttons */
+    .cta-button {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: var(--text-primary);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s ease, height 0.6s ease;
+    }
+
+    .cta-button:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .cta-button span {
+      position: relative;
+      z-index: 1;
     }
   </style>
 </head>
@@ -645,6 +783,15 @@
       <li><a href="https://github.com/ishaanzatey" target="_blank">GITHUB</a></li>
     </ul>
   </nav>
+
+  <!-- Loading Screen -->
+  <div class="loader" id="loader">
+    <div class="loader-text">Loading</div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
 
   <!-- Hero Section -->
   <section class="hero">
@@ -931,6 +1078,93 @@
     }, observerOptions);
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Loading screen
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+        document.body.style.cursor = 'none';
+      }, 800);
+    });
+
+    // Custom Cursor
+    const cursor = document.getElementById('cursor');
+    const cursorDot = document.getElementById('cursorDot');
+    let mouseX = 0, mouseY = 0;
+    let cursorX = 0, cursorY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      
+      cursorDot.style.left = mouseX + 'px';
+      cursorDot.style.top = mouseY + 'px';
+    });
+
+    // Smooth cursor follow with easing
+    function animateCursor() {
+      cursorX += (mouseX - cursorX) * 0.1;
+      cursorY += (mouseY - cursorY) * 0.1;
+      
+      cursor.style.left = cursorX + 'px';
+      cursor.style.top = cursorY + 'px';
+      
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // Cursor hover effects
+    const interactiveElements = document.querySelectorAll('a, button, .work-card, .cta-button');
+    interactiveElements.forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.classList.add('hover');
+        cursor.style.transform = 'translate(-50%, -50%) scale(1.5)';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.classList.remove('hover');
+        cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+      });
+    });
+
+    // Disable custom cursor on mobile
+    if (window.innerWidth < 768) {
+      document.body.style.cursor = 'auto';
+      cursor.style.display = 'none';
+      cursorDot.style.display = 'none';
+    }
+
+    // Parallax effect for hero
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const hero = document.querySelector('.hero');
+      if (hero) {
+        hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+        hero.style.opacity = 1 - scrolled / 500;
+      }
+    });
+
+    // Enhanced work card hover with image zoom
+    document.querySelectorAll('.work-card').forEach(card => {
+      const img = card.querySelector('.work-image img');
+      card.addEventListener('mouseenter', () => {
+        if (img) img.style.transform = 'scale(1.1)';
+      });
+      card.addEventListener('mouseleave', () => {
+        if (img) img.style.transform = 'scale(1)';
+      });
+    });
+
+    // Text reveal animation for hero
+    const heroTexts = document.querySelectorAll('.hero h1, .hero .intro');
+    heroTexts.forEach((text, index) => {
+      text.style.opacity = '0';
+      text.style.transform = 'translateY(30px)';
+      setTimeout(() => {
+        text.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        text.style.opacity = '1';
+        text.style.transform = 'translateY(0)';
+      }, 300 + index * 200);
+    });
 
     // Modal functionality
     function openProjectModal(projectId) {
