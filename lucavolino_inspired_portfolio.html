@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ishan Zatey - Systems Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #0a0a0a;
+      --bg-secondary: #111111;
+      --text-primary: #ffffff;
+      --text-secondary: #a0a0a0;
+      --accent: #ffffff;
+      --hover-accent: #007aff;
+      --border-color: #1a1a1a;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    /* Top Tagline */
+    .top-tagline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px 40px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      letter-spacing: 0.1em;
+      text-transform: lowercase;
+      z-index: 1000;
+      background: transparent;
+      transition: var(--transition);
+    }
+
+    /* Navigation */
+    .nav-container {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      width: 100%;
+      padding: 0 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 999;
+      transition: var(--transition);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 40px;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 400;
+      text-transform: lowercase;
+      letter-spacing: 0.05em;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--text-primary);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      color: var(--text-primary);
+    }
+
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    /* Social Links */
+    .social-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .social-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 180px 40px 100px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 8vw, 120px);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 40px;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+    }
+
+    .hero .intro {
+      max-width: 700px;
+      font-size: 20px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin-bottom: 50px;
+    }
+
+    .hero .intro strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      background: transparent;
+      border: 1px solid var(--text-primary);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      text-transform: lowercase;
+      letter-spacing: 0.1em;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .cta-button:hover {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+    }
+
+    .cta-button.secondary {
+      border-color: var(--text-secondary);
+      color: var(--text-secondary);
+    }
+
+    .cta-button.secondary:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+      background: transparent;
+    }
+
+    /* Trusted By Section */
+    .trusted-section {
+      padding: 80px 40px;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .trusted-content {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .trusted-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .trusted-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .trusted-logo {
+      opacity: 0.4;
+      transition: var(--transition);
+      filter: grayscale(100%);
+    }
+
+    .trusted-logo:hover {
+      opacity: 1;
+      filter: grayscale(0%);
+    }
+
+    /* Section Styles */
+    .section {
+      padding: 120px 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 80px;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 5vw, 64px);
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: -0.03em;
+    }
+
+    .section-description {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 700px;
+      line-height: 1.7;
+    }
+
+    /* Works Grid */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 40px;
+      margin-top: 60px;
+    }
+
+    .work-card {
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid transparent;
+      padding: 20px;
+      border-radius: 4px;
+    }
+
+    .work-card:hover {
+      border-color: var(--border-color);
+      transform: translateY(-5px);
+    }
+
+    .work-image {
+      width: 100%;
+      height: 300px;
+      background: var(--bg-secondary);
+      border-radius: 4px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .work-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .work-card:hover .work-image img {
+      transform: scale(1.05);
+    }
+
+    .work-category {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .work-title {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .work-description {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .view-all {
+      margin-top: 60px;
+      text-align: center;
+    }
+
+    .view-all-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      text-transform: lowercase;
+      letter-spacing: 0.1em;
+      transition: var(--transition);
+    }
+
+    .view-all-link:hover {
+      color: var(--text-primary);
+    }
+
+    /* Process Section */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 60px;
+      margin-top: 60px;
+    }
+
+    .process-item {
+      position: relative;
+    }
+
+    .process-number {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .process-title {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .process-description {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* Lab Section */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      margin-top: 60px;
+    }
+
+    /* Awards Section */
+    .awards-section {
+      padding: 120px 40px;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .awards-content {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-top: 60px;
+    }
+
+    .award-item {
+      text-align: center;
+      padding: 30px;
+    }
+
+    .award-name {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .award-count {
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 120px 40px;
+      text-align: center;
+    }
+
+    .contact-title {
+      font-size: clamp(32px, 5vw, 64px);
+      font-weight: 700;
+      margin-bottom: 30px;
+      letter-spacing: -0.03em;
+    }
+
+    .contact-cta {
+      margin-top: 40px;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 60px 40px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 60px;
+    }
+
+    .footer-column h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-column a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      transition: var(--transition);
+      text-transform: lowercase;
+    }
+
+    .footer-column a:hover {
+      color: var(--text-primary);
+    }
+
+    .footer-bottom {
+      margin-top: 60px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 2000;
+      overflow-y: auto;
+      padding: 40px;
+    }
+
+    .modal.active {
+      display: block;
+    }
+
+    .modal-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 0;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 24px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .modal-close:hover {
+      color: var(--text-primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .top-tagline,
+      .nav-container {
+        padding: 20px;
+      }
+
+      .nav-links {
+        gap: 20px;
+      }
+
+      .hero {
+        padding: 140px 20px 60px;
+      }
+
+      .section {
+        padding: 80px 20px;
+      }
+
+      .trusted-section,
+      .awards-section,
+      .contact-section,
+      .footer {
+        padding: 60px 20px;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .works-grid,
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+      }
+
+      .social-links {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+
+    /* Smooth scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Tagline -->
+  <div class="top-tagline">think.</div>
+
+  <!-- Navigation -->
+  <nav class="nav-container">
+    <ul class="nav-links">
+      <li><a href="#work" data-section="work">Work</a></li>
+      <li><a href="#about" data-section="about">About</a></li>
+      <li><a href="#lab" data-section="lab">Lab</a></li>
+      <li><a href="#contact" data-section="contact">Contact me</a></li>
+    </ul>
+    <ul class="social-links">
+      <li><a href="https://www.linkedin.com/in/ishan-zatey/" target="_blank">LINKEDIN</a></li>
+      <li><a href="https://github.com/ishaanzatey" target="_blank">GITHUB</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1 class="fade-in">Crafted Digital Experiences</h1>
+    <div class="intro fade-in">
+      Hey, I'm Ishan, a Systems Engineer crafting reliable infrastructure and solving complex problems for over 4 years. Specializing in <strong>Infrastructure Automation</strong>, <strong>Cloud Platforms</strong>, and <strong>Site Reliability Engineering</strong>
+    </div>
+    <div class="hero-cta fade-in">
+      <a href="#work" class="cta-button">See my works</a>
+      <a href="mailto:ishaan.zate@gmail.com" class="cta-button secondary">Send me an email</a>
+    </div>
+  </section>
+
+  <!-- Trusted By Section -->
+  <section class="trusted-section">
+    <div class="trusted-content">
+      <div class="trusted-title">Trusted by innovative companies worldwide</div>
+      <div class="trusted-logos">
+        <div class="trusted-logo">CGI</div>
+        <div class="trusted-logo">Accenture</div>
+        <div class="trusted-logo">Microsoft Azure</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Works Section -->
+  <section id="work" class="section">
+    <div class="section-header reveal">
+      <h2 class="section-title">Selected works</h2>
+      <p class="section-description">Every project starts with understanding the real problem. Here's how I transform infrastructure needs and business goals into reliable systems that deliver results.</p>
+    </div>
+    <div class="works-grid">
+      <div class="work-card reveal" onclick="openProjectModal('ecommerce')">
+        <div class="work-image">
+          <img src="images/ecommerce-icon.png" alt="E-Commerce Platform" onerror="this.style.display='none';">
+        </div>
+        <div class="work-category">E-Commerce</div>
+        <h3 class="work-title">Cloud-Native E-Commerce Platform</h3>
+        <p class="work-description">Containerized microservices application using Kubernetes with CI/CD pipeline, achieving 80% reduction in image size and 50% faster deployment</p>
+      </div>
+      <div class="work-card reveal" onclick="openProjectModal('automation')">
+        <div class="work-image">
+          <img src="images/automation-dashboard.png" alt="Automation Dashboard" onerror="this.style.display='none';">
+        </div>
+        <div class="work-category">Automation</div>
+        <h3 class="work-title">Automated Infrastructure Monitoring</h3>
+        <p class="work-description">Python-driven disk monitoring tool with API/SMTP alerts, integrated with Rundeck for scheduled health checks, reclaiming 60% of weekly effort</p>
+      </div>
+      <div class="work-card reveal" onclick="openProjectModal('analytics')">
+        <div class="work-image">
+          <img src="images/analytics-dashboard1.png" alt="Analytics Dashboard" onerror="this.style.display='none';">
+        </div>
+        <div class="work-category">Analytics</div>
+        <h3 class="work-title">Real-time Performance Dashboards</h3>
+        <p class="work-description">Comprehensive dashboards using Dynatrace, Grafana, and Kibana, achieving 40% reduction in Mean Time to Recovery for critical incidents</p>
+      </div>
+    </div>
+    <div class="view-all">
+      <a href="#work" class="view-all-link">View all works</a>
+    </div>
+  </section>
+
+  <!-- What I Do Section -->
+  <section id="about" class="section">
+    <div class="section-header reveal">
+      <h2 class="section-title">What do I do and how?</h2>
+      <p class="section-description">My engineering process combines strategic thinking with hands-on execution. Every project starts with understanding the real problem, then moves through structured phases to deliver solutions that work.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-item reveal">
+        <div class="process-number">01.</div>
+        <h3 class="process-title">Learn</h3>
+        <p class="process-description">Deep dive into infrastructure needs, business goals, and technical constraints through research, analysis, and stakeholder interviews.</p>
+      </div>
+      <div class="process-item reveal">
+        <div class="process-number">02.</div>
+        <h3 class="process-title">Plan</h3>
+        <p class="process-description">Create architecture designs, automation workflows, and infrastructure plans that align with your objectives and operational requirements.</p>
+      </div>
+      <div class="process-item reveal">
+        <div class="process-number">03.</div>
+        <h3 class="process-title">Implement</h3>
+        <p class="process-description">Build reliable infrastructure and automation, validated through testing and monitoring to ensure optimal performance and reliability.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lab Section -->
+  <section id="lab" class="section">
+    <div class="section-header reveal">
+      <h2 class="section-title">Engineering Lab</h2>
+      <p class="section-description">Beyond client work, I explore new technologies and automation patterns through personal experiments. These projects let me push boundaries, test concepts, and solve problems that spark my curiosity.</p>
+    </div>
+    <div class="lab-grid">
+      <div class="work-card reveal">
+        <div class="work-image">
+          <img src="images/automation-icon.png" alt="Infrastructure Automation" onerror="this.style.display='none';">
+        </div>
+        <div class="work-category">Infrastructure</div>
+        <h3 class="work-title">Infrastructure Automation Tools</h3>
+        <p class="work-description">Python scripts and Ansible playbooks for automating common infrastructure tasks and server management workflows</p>
+      </div>
+      <div class="work-card reveal">
+        <div class="work-image">
+          <img src="images/monitoring-icon.png" alt="Monitoring Solutions" onerror="this.style.display='none';">
+        </div>
+        <div class="work-category">Monitoring</div>
+        <h3 class="work-title">Custom Monitoring Solutions</h3>
+        <p class="work-description">Custom Prometheus exporters and Grafana dashboards for specialized monitoring scenarios</p>
+      </div>
+      <div class="work-card reveal">
+        <div class="work-image">
+          <img src="images/cloud-icon.png" alt="Cloud Experiments" onerror="this.style.display='none';">
+        </div>
+        <div class="work-category">Cloud</div>
+        <h3 class="work-title">Cloud Architecture Experiments</h3>
+        <p class="work-description">Exploring serverless architectures, container orchestration patterns, and multi-cloud strategies</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Awards Section -->
+  <section class="awards-section">
+    <div class="awards-content">
+      <div class="section-header reveal">
+        <h2 class="section-title">Certifications</h2>
+        <p class="section-description">Professional certifications that validate my technical skills and commitment to continuous learning.</p>
+      </div>
+      <div class="awards-grid">
+        <div class="award-item reveal">
+          <div class="award-name">Microsoft Azure</div>
+          <div class="award-count">3</div>
+        </div>
+        <div class="award-item reveal">
+          <div class="award-name">Infrastructure</div>
+          <div class="award-count">160+</div>
+        </div>
+        <div class="award-item reveal">
+          <div class="award-name">Automation</div>
+          <div class="award-count">60%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <h2 class="contact-title reveal">Ready to start your next project?</h2>
+    <p class="section-description reveal" style="max-width: 600px; margin: 0 auto;">Let's create something reliable together</p>
+    <div class="contact-cta reveal">
+      <a href="mailto:ishaan.zate@gmail.com" class="cta-button">Get in touch</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#about">about</a></li>
+          <li><a href="#work">works</a></li>
+          <li><a href="#contact">contact</a></li>
+          <li><a href="#lab">lab</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href="mailto:ishaan.zate@gmail.com">ishaan.zate@gmail.com</a></li>
+          <li><a href="tel:+919284246581">+91 9284246581</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Social</h4>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/ishan-zatey/" target="_blank">linkedin</a></li>
+          <li><a href="https://github.com/ishaanzatey" target="_blank">github</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#privacy">privacy & cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 Ishan Zatey
+    </div>
+  </footer>
+
+  <!-- Project Modal -->
+  <div id="projectModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle"></h2>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Project data
+    const projectData = {
+      ecommerce: {
+        title: 'Cloud-Native E-Commerce Platform',
+        category: 'E-Commerce',
+        image: 'images/ecommerce-icon.png',
+        description: 'A fully containerized e-commerce platform built with microservices architecture, featuring automated deployment pipelines and scalable infrastructure. The platform handles high traffic loads while maintaining optimal performance and reliability.',
+        features: [
+          'Containerized microservices architecture using Docker and Kubernetes',
+          'Automated CI/CD pipeline with Jenkins and GitLab',
+          '80% reduction in Docker image size through optimization',
+          '50% faster deployment times with parallel processing',
+          'Auto-scaling based on traffic patterns and resource utilization',
+          'Comprehensive monitoring and logging with Prometheus and Grafana'
+        ]
+      },
+      automation: {
+        title: 'Automated Infrastructure Monitoring',
+        category: 'Automation',
+        image: 'images/automation-dashboard.png',
+        description: 'An intelligent monitoring system that proactively tracks server health, disk usage, and system performance across 160+ Linux servers. Features automated alerting and self-healing capabilities.',
+        features: [
+          'Python-based monitoring agents across 160+ Linux servers',
+          'Real-time disk usage monitoring with predictive analytics',
+          'Automated alert system via API and SMTP notifications',
+          'Integration with Rundeck for scheduled health checks',
+          '60% reduction in manual operational effort',
+          'Custom dashboards for infrastructure visibility'
+        ]
+      },
+      analytics: {
+        title: 'Real-time Performance Dashboards',
+        category: 'Analytics',
+        image: 'images/analytics-dashboard1.png',
+        description: 'Comprehensive performance monitoring dashboards providing real-time insights into system health, application performance, and infrastructure metrics. Enables proactive incident management and optimization.',
+        features: [
+          'Real-time performance monitoring with Dynatrace integration',
+          'Custom Grafana dashboards for infrastructure metrics',
+          'Log analysis and visualization using Kibana and ELK Stack',
+          'Automated alerting for performance anomalies',
+          '40% reduction in Mean Time to Recovery (MTTR)',
+          'Predictive analytics for capacity planning'
+        ]
+      }
+    };
+
+    // Smooth scroll and active nav
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          updateActiveNav(this.getAttribute('href').substring(1));
+        }
+      });
+    });
+
+    function updateActiveNav(section) {
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('data-section') === section) {
+          link.classList.add('active');
+        }
+      });
+    }
+
+    // Scroll reveal
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Modal functionality
+    function openProjectModal(projectId) {
+      const modal = document.getElementById('projectModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+      const project = projectData[projectId];
+
+      modalTitle.textContent = project.title;
+      modalBody.innerHTML = `
+        <div style="margin-top: 40px;">
+          <div class="work-category">${project.category}</div>
+          <p style="font-size: 18px; color: var(--text-secondary); line-height: 1.8; margin: 20px 0;">
+            ${project.description}
+          </p>
+          <h3 style="font-size: 24px; margin: 40px 0 20px;">Key Features:</h3>
+          <ul style="list-style: none; padding: 0;">
+            ${project.features.map(feature => `
+              <li style="padding: 10px 0; border-bottom: 1px solid var(--border-color); color: var(--text-secondary);">
+                ${feature}
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('projectModal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Close modal on outside click
+    document.getElementById('projectModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+
+    // Scroll to update active nav
+    window.addEventListener('scroll', () => {
+      const sections = ['work', 'about', 'lab', 'contact'];
+      const scrollPos = window.scrollY + 200;
+
+      sections.forEach(section => {
+        const element = document.getElementById(section);
+        if (element) {
+          const top = element.offsetTop;
+          const bottom = top + element.offsetHeight;
+          if (scrollPos >= top && scrollPos < bottom) {
+            updateActiveNav(section);
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
