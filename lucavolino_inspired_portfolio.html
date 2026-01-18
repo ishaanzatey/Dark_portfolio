@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ishan Zatey - Systems Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
   <style>
     * {
@@ -37,6 +39,63 @@
       overflow-x: hidden;
     }
 
+    /* Loading Screen */
+    .loader-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-primary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .loader-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-content {
+      text-align: center;
+      position: relative;
+      width: 100%;
+      height: 150px;
+    }
+
+    .loader-word {
+      font-size: clamp(32px, 5vw, 64px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      position: absolute;
+      width: 100%;
+      left: 0;
+      top: 50%;
+      transform: translateY(calc(-50% + 30px));
+      margin-top: 0;
+    }
+
+    .loader-word.active {
+      opacity: 1;
+      transform: translateY(-50%);
+    }
+
+    .loader-word.fade-out {
+      opacity: 0;
+      transform: translateY(calc(-50% - 30px));
+    }
+
+
     /* Top Tagline */
     .top-tagline {
       position: fixed;
@@ -51,6 +110,9 @@
       text-transform: lowercase;
       z-index: 1000;
       pointer-events: none;
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
     /* Navigation */
@@ -64,6 +126,11 @@
       justify-content: space-between;
       align-items: center;
       z-index: 999;
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding-top: 20px;
+      padding-bottom: 20px;
     }
 
     .nav-links {
@@ -135,12 +202,29 @@
       margin: 0 auto;
     }
 
+    .hero-eyebrow {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
     .hero h1 {
       font-size: clamp(48px, 8vw, 120px);
       font-weight: 800;
       line-height: 1.1;
-      margin-bottom: 40px;
+      margin-bottom: 20px;
       letter-spacing: -0.04em;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      letter-spacing: -0.02em;
     }
 
     .hero .intro {
@@ -372,10 +456,15 @@
       background: var(--border-color);
     }
 
-    .skill-image img {
+    .skill-image img,
+    .skill-image video {
       width: 100%;
       height: 100%;
       object-fit: cover;
+    }
+
+    .skill-image video {
+      background: var(--border-color);
     }
 
     .skill-card h4 {
@@ -837,6 +926,7 @@
 
     /* Responsive */
     @media (max-width: 768px) {
+
       .top-tagline,
       .nav-container {
         padding: 20px;
@@ -877,9 +967,19 @@
     }
   </style>
 </head>
+
 <body>
+  <!-- Loading Screen -->
+  <div class="loader-screen" id="loaderScreen">
+    <div class="loader-content">
+      <div class="loader-word" id="word1">think.</div>
+      <div class="loader-word" id="word2">build.</div>
+      <div class="loader-word" id="word3">automate.</div>
+    </div>
+  </div>
+
   <!-- Top Tagline -->
-  <div class="top-tagline">think.</div>
+  <div class="top-tagline">Ishan Zatey</div>
 
   <!-- Navigation -->
   <nav class="nav-container">
@@ -898,9 +998,13 @@
 
   <!-- Hero Section -->
   <section class="hero">
-    <h1>Crafted Digital Experiences</h1>
+    <div class="hero-eyebrow">Systems Engineer</div>
+    <h1>Think different.<br />Build reliable.</h1>
+    <div class="hero-subtitle">Engineered for excellence.</div>
     <div class="intro">
-      Hey, I'm Ishan, a Systems Engineer crafting reliable infrastructure and solving complex problems for over 4 years. Specializing in <strong>Infrastructure Automation</strong>, <strong>Cloud Platforms</strong>, and <strong>Site Reliability Engineering</strong>
+      Hey, I'm Ishan, a Systems Engineer crafting reliable infrastructure and solving complex problems for over 4 years.
+      Specializing in <strong>Infrastructure Automation</strong>, <strong>Cloud Platforms</strong>, and <strong>Site
+        Reliability Engineering</strong>
     </div>
     <div class="hero-cta">
       <a href="#work" class="cta-button">See my works</a>
@@ -924,16 +1028,19 @@
   <section id="work" class="section">
     <div class="section-header">
       <h2 class="section-title">Selected works</h2>
-      <p class="section-subtitle">Every project starts with understanding the real problem. Here's how I transform infrastructure needs and business goals into reliable systems that deliver results.</p>
+      <p class="section-subtitle">Every project starts with understanding the real problem. Here's how I transform
+        infrastructure needs and business goals into reliable systems that deliver results.</p>
     </div>
     <div class="works-grid">
       <div class="work-card fade-in" onclick="openProjectModal('ecommerce')">
         <div class="work-image">
-          <img src="images/ecommerce-icon.png" alt="E-Commerce Platform" onerror="this.style.display='none';">
+          <img src="images/Cloud-Native E-Commerce Platform.png" alt="E-Commerce Platform"
+            onerror="this.src='images/ecommerce-icon.png';">
         </div>
         <div class="work-category">E-Commerce</div>
         <h3 class="work-title">Cloud-Native E-Commerce Platform</h3>
-        <p class="work-description">Containerized microservices application using Kubernetes with CI/CD pipeline, achieving 80% reduction in image size and 50% faster deployment</p>
+        <p class="work-description">Containerized microservices application using Kubernetes with CI/CD pipeline,
+          achieving 80% reduction in image size and 50% faster deployment</p>
       </div>
       <div class="work-card fade-in" onclick="openProjectModal('automation')">
         <div class="work-image">
@@ -941,7 +1048,8 @@
         </div>
         <div class="work-category">Automation</div>
         <h3 class="work-title">Automated Infrastructure Monitoring</h3>
-        <p class="work-description">Python-driven disk monitoring tool with API/SMTP alerts, integrated with Rundeck for scheduled health checks, reclaiming 60% of weekly effort</p>
+        <p class="work-description">Python-driven disk monitoring tool with API/SMTP alerts, integrated with Rundeck for
+          scheduled health checks, reclaiming 60% of weekly effort</p>
       </div>
       <div class="work-card fade-in" onclick="openProjectModal('analytics')">
         <div class="work-image">
@@ -949,7 +1057,8 @@
         </div>
         <div class="work-category">Analytics</div>
         <h3 class="work-title">Real-time Performance Dashboards</h3>
-        <p class="work-description">Comprehensive dashboards using Dynatrace, Grafana, and Kibana, achieving 40% reduction in Mean Time to Recovery for critical incidents</p>
+        <p class="work-description">Comprehensive dashboards using Dynatrace, Grafana, and Kibana, achieving 40%
+          reduction in Mean Time to Recovery for critical incidents</p>
       </div>
     </div>
     <div class="view-all">
@@ -962,17 +1071,24 @@
     <div class="section-header">
       <div class="section-eyebrow">About</div>
       <h2 class="section-title">Reliability at scale.</h2>
-      <p class="section-subtitle">Results-driven Systems Engineer and Site Reliability Specialist delivering proactive solutions that enhance reliability and optimize resource utilization.</p>
+      <p class="section-subtitle">Results-driven Systems Engineer and Site Reliability Specialist delivering proactive
+        solutions that enhance reliability and optimize resource utilization.</p>
     </div>
     <div class="about-content fade-in">
       <div class="about-image">
-        <img src="images/profile-photo.jpg" alt="Ishan Zatey Profile" class="profile-photo" onerror="this.style.display='none';">
+        <img src="images/profile-photo.jpg" alt="Ishan Zatey Profile" class="profile-photo"
+          onerror="this.style.display='none';">
       </div>
       <div class="about-text">
         <h3>Engineering Excellence</h3>
-        <p>I specialize in building and maintaining robust enterprise infrastructure with a focus on automation, monitoring, and incident management. My experience spans across middleware engineering, site reliability, and DevOps practices.</p>
-        <p>Currently working as a Systems Engineer at CGI, I've successfully automated operational workflows across 160+ Linux servers, designed real-time monitoring dashboards, and led resolution efforts during high-severity incidents.</p>
-        <p>My approach combines technical excellence with operational efficiency, always focusing on minimizing downtime and optimizing system performance.</p>
+        <p>I specialize in building and maintaining robust enterprise infrastructure with a focus on automation,
+          monitoring, and incident management. My experience spans across middleware engineering, site reliability, and
+          DevOps practices.</p>
+        <p>Currently working as a Systems Engineer at CGI, I've successfully automated operational workflows across 160+
+          Linux servers, designed real-time monitoring dashboards, and led resolution efforts during high-severity
+          incidents.</p>
+        <p>My approach combines technical excellence with operational efficiency, always focusing on minimizing downtime
+          and optimizing system performance.</p>
         <button class="resume-button" onclick="openResumeModal()">
           <i class="fas fa-file-alt"></i>
           View Resume
@@ -999,23 +1115,28 @@
   <section id="about" class="section">
     <div class="section-header">
       <h2 class="section-title">What do I do and how?</h2>
-      <p class="section-subtitle">My engineering process combines strategic thinking with hands-on execution. Every project starts with understanding the real problem, then moves through structured phases to deliver solutions that work.</p>
+      <p class="section-subtitle">My engineering process combines strategic thinking with hands-on execution. Every
+        project starts with understanding the real problem, then moves through structured phases to deliver solutions
+        that work.</p>
     </div>
     <div class="process-grid">
       <div class="process-item fade-in">
         <div class="process-number">01.</div>
         <h3 class="process-title">Learn</h3>
-        <p class="process-description">Deep dive into infrastructure needs, business goals, and technical constraints through research, analysis, and stakeholder interviews.</p>
+        <p class="process-description">Deep dive into infrastructure needs, business goals, and technical constraints
+          through research, analysis, and stakeholder interviews.</p>
       </div>
       <div class="process-item fade-in">
         <div class="process-number">02.</div>
         <h3 class="process-title">Plan</h3>
-        <p class="process-description">Create architecture designs, automation workflows, and infrastructure plans that align with your objectives and operational requirements.</p>
+        <p class="process-description">Create architecture designs, automation workflows, and infrastructure plans that
+          align with your objectives and operational requirements.</p>
       </div>
       <div class="process-item fade-in">
         <div class="process-number">03.</div>
         <h3 class="process-title">Implement</h3>
-        <p class="process-description">Build reliable infrastructure and automation, validated through testing and monitoring to ensure optimal performance and reliability.</p>
+        <p class="process-description">Build reliable infrastructure and automation, validated through testing and
+          monitoring to ensure optimal performance and reliability.</p>
       </div>
     </div>
   </section>
@@ -1025,15 +1146,22 @@
     <div class="section-header">
       <div class="section-eyebrow">Expertise</div>
       <h2 class="section-title">Advanced capabilities.</h2>
-      <p class="section-subtitle">Comprehensive technical expertise across modern infrastructure, automation tools, and cloud platforms.</p>
+      <p class="section-subtitle">Comprehensive technical expertise across modern infrastructure, automation tools, and
+        cloud platforms.</p>
     </div>
     <div class="skills-grid">
       <div class="skill-card fade-in">
         <div class="skill-image">
-          <img src="images/infrastructure-icon.png" alt="Infrastructure & Automation" onerror="this.style.display='none';">
+          <video autoplay loop muted playsinline
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <source src="images/Infrastructure & Automation.mp4" type="video/mp4">
+          </video>
+          <img src="images/infrastructure-icon.png" alt="Infrastructure & Automation" style="display:none;"
+            onerror="this.style.display='none';">
         </div>
         <h4>Infrastructure & Automation</h4>
-        <p>Linux servers, Shell scripting, Python automation, Ansible, Terraform, and Rundeck for streamlined operations.</p>
+        <p>Linux servers, Shell scripting, Python automation, Ansible, Terraform, and Rundeck for streamlined
+          operations.</p>
       </div>
       <div class="skill-card fade-in">
         <div class="skill-image">
@@ -1044,14 +1172,21 @@
       </div>
       <div class="skill-card fade-in">
         <div class="skill-image">
-          <img src="images/monitoring-icon.png" alt="Monitoring & Observability" onerror="this.style.display='none';">
+          <img src="images/Monitoring & Observability.png" alt="Monitoring & Observability"
+            onerror="this.src='images/Monitoring & Observability.jpg'; this.onerror=function(){this.src='images/monitoring-icon.png';};">
         </div>
         <h4>Monitoring & Observability</h4>
-        <p>Prometheus, Grafana, Dynatrace, ELK Stack, Splunk for comprehensive system visibility and performance tracking.</p>
+        <p>Prometheus, Grafana, Dynatrace, ELK Stack, Splunk for comprehensive system visibility and performance
+          tracking.</p>
       </div>
       <div class="skill-card fade-in">
         <div class="skill-image">
-          <img src="images/devops-icon.png" alt="DevOps & CI/CD" onerror="this.style.display='none';">
+          <video autoplay loop muted playsinline
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <source src="images/Devops.mp4" type="video/mp4">
+          </video>
+          <img src="images/devops-icon.png" alt="DevOps & CI/CD" style="display:none;"
+            onerror="this.style.display='none';">
         </div>
         <h4>DevOps & CI/CD</h4>
         <p>Jenkins, Git, GitLab, Helm for continuous integration, deployment, and version control excellence.</p>
@@ -1064,37 +1199,44 @@
     <div class="section-header">
       <div class="section-eyebrow">Certifications</div>
       <h2 class="section-title">Validated expertise.</h2>
-      <p class="section-subtitle">Professional certifications that validate my technical skills and commitment to continuous learning.</p>
+      <p class="section-subtitle">Professional certifications that validate my technical skills and commitment to
+        continuous learning.</p>
     </div>
     <div class="certifications-grid">
-      <div class="certification-card fade-in" data-cert-url="https://learn.microsoft.com/en-gb/users/surendrazateyishan-9749/credentials/38130f7d164b938c">
+      <div class="certification-card fade-in"
+        data-cert-url="https://learn.microsoft.com/en-gb/users/surendrazateyishan-9749/credentials/38130f7d164b938c">
         <div class="certification-icon">
           <img src="images/az-900.png" alt="AZ-900 Icon">
         </div>
         <h4>Microsoft Certified: Azure Fundamentals (AZ-900)</h4>
         <div class="certification-issuer">Microsoft</div>
         <div class="certification-date">Issued: 2023</div>
-        <p class="certification-description">Demonstrates foundational knowledge of Microsoft Azure cloud concepts, services, workloads, security, and pricing.</p>
+        <p class="certification-description">Demonstrates foundational knowledge of Microsoft Azure cloud concepts,
+          services, workloads, security, and pricing.</p>
         <div class="certification-credential">Credential ID: AZ-900</div>
       </div>
-      <div class="certification-card fade-in" data-cert-url="https://learn.microsoft.com/en-gb/users/surendrazateyishan-9749/credentials/439204becadc7d8e">
+      <div class="certification-card fade-in"
+        data-cert-url="https://learn.microsoft.com/en-gb/users/surendrazateyishan-9749/credentials/439204becadc7d8e">
         <div class="certification-icon">
           <img src="images/ai-900.png" alt="AI-900 Icon">
         </div>
         <h4>Microsoft Certified: Azure AI Fundamentals (AI-900)</h4>
         <div class="certification-issuer">Microsoft</div>
         <div class="certification-date">Issued: 2023</div>
-        <p class="certification-description">Validates understanding of AI and machine learning concepts and how to implement them using Azure AI services.</p>
+        <p class="certification-description">Validates understanding of AI and machine learning concepts and how to
+          implement them using Azure AI services.</p>
         <div class="certification-credential">Credential ID: AI-900</div>
       </div>
-      <div class="certification-card fade-in" data-cert-url="https://learn.microsoft.com/en-gb/users/surendrazateyishan-9749/credentials/264dbaa98d3b43bf">
+      <div class="certification-card fade-in"
+        data-cert-url="https://learn.microsoft.com/en-gb/users/surendrazateyishan-9749/credentials/264dbaa98d3b43bf">
         <div class="certification-icon">
           <img src="images/az-104.png" alt="AZ-104 Icon">
         </div>
         <h4>Microsoft Certified: Azure Administrator Associate (AZ-104)</h4>
         <div class="certification-issuer">Microsoft</div>
         <div class="certification-date">Issued: 2024</div>
-        <p class="certification-description">Validates skills in implementing, managing, and monitoring Microsoft Azure environments including compute, storage, identity, and networking.</p>
+        <p class="certification-description">Validates skills in implementing, managing, and monitoring Microsoft Azure
+          environments including compute, storage, identity, and networking.</p>
         <div class="certification-credential">Credential ID: AZ-104</div>
       </div>
     </div>
@@ -1188,15 +1330,17 @@
           <h3>📄 Ishan Zatey - Systems Engineer</h3>
           <div style="margin-top: 30px;">
             <h4 style="font-size: 18px; margin-bottom: 15px; color: var(--text-primary);">Professional Summary</h4>
-            <p style="margin-bottom: 20px;">Systems Engineer and Site Reliability Specialist with 4 years of experience in enterprise infrastructure management, automation, and DevOps practices.</p>
-            
-            <h4 style="font-size: 18px; margin-bottom: 15px; color: var(--text-primary); margin-top: 30px;">Experience</h4>
+            <p style="margin-bottom: 20px;">Systems Engineer and Site Reliability Specialist with 4 years of experience
+              in enterprise infrastructure management, automation, and DevOps practices.</p>
+
+            <h4 style="font-size: 18px; margin-bottom: 15px; color: var(--text-primary); margin-top: 30px;">Experience
+            </h4>
             <p style="margin-bottom: 10px;"><strong>CGI - Systems Engineer</strong> (Current)</p>
             <ul style="list-style: none; padding-left: 20px; margin-bottom: 20px;">
               <li>• Leading infrastructure automation initiatives</li>
               <li>• Managing enterprise-scale systems</li>
             </ul>
-            
+
             <p style="margin-bottom: 10px;"><strong>Accenture - Software Analyst</strong> (Oct 2021 - Jul 2025)</p>
             <ul style="list-style: none; padding-left: 20px; margin-bottom: 20px;">
               <li>• Automated operational workflows across 160+ Linux servers</li>
@@ -1204,8 +1348,9 @@
               <li>• Led high-severity incident resolution efforts</li>
               <li>• Achieved 60% reduction in manual operational effort</li>
             </ul>
-            
-            <h4 style="font-size: 18px; margin-bottom: 15px; color: var(--text-primary); margin-top: 30px;">Core Competencies</h4>
+
+            <h4 style="font-size: 18px; margin-bottom: 15px; color: var(--text-primary); margin-top: 30px;">Core
+              Competencies</h4>
             <ul style="list-style: none; padding-left: 20px;">
               <li>• Infrastructure & Automation: Linux, Python, Ansible, Terraform</li>
               <li>• Cloud & Containers: AWS, Azure, Docker, Kubernetes, OpenShift</li>
@@ -1230,7 +1375,7 @@
       ecommerce: {
         title: 'Cloud-Native E-Commerce Platform',
         category: 'E-Commerce',
-        image: 'images/ecommerce-icon.png',
+        image: 'images/Cloud-Native E-Commerce Platform.png',
         tags: ['Kubernetes', 'Docker', 'Microservices', 'CI/CD', 'AWS'],
         description: 'A fully containerized e-commerce platform built with microservices architecture, featuring automated deployment pipelines and scalable infrastructure. The platform handles high traffic loads while maintaining optimal performance and reliability.',
         features: [
@@ -1415,7 +1560,7 @@
 
     // Close modal on outside click
     document.querySelectorAll('.modal').forEach(modal => {
-      modal.addEventListener('click', function(e) {
+      modal.addEventListener('click', function (e) {
         if (e.target === this) {
           closeModal();
         }
@@ -1423,7 +1568,7 @@
     });
 
     // Close modal on Escape key
-    document.addEventListener('keydown', function(e) {
+    document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
         closeModal();
       }
@@ -1431,13 +1576,54 @@
 
     // Certification click handler
     document.querySelectorAll('.certification-card').forEach(card => {
-      card.addEventListener('click', function() {
+      card.addEventListener('click', function () {
         const certUrl = this.getAttribute('data-cert-url');
         if (certUrl) {
           window.open(certUrl, '_blank', 'noopener,noreferrer');
         }
       });
     });
+
+    // Loading Screen Animation
+    window.addEventListener('load', function () {
+      const loaderScreen = document.getElementById('loaderScreen');
+      const word1 = document.getElementById('word1');
+      const word2 = document.getElementById('word2');
+      const word3 = document.getElementById('word3');
+
+      // Show first word
+      setTimeout(() => {
+        word1.classList.add('active');
+      }, 200);
+
+      // Transition to second word
+      setTimeout(() => {
+        word1.classList.add('fade-out');
+        setTimeout(() => {
+          word1.classList.remove('active', 'fade-out');
+          word2.classList.add('active');
+        }, 800);
+      }, 1500);
+
+      // Transition to third word
+      setTimeout(() => {
+        word2.classList.add('fade-out');
+        setTimeout(() => {
+          word2.classList.remove('active', 'fade-out');
+          word3.classList.add('active');
+        }, 800);
+      }, 2800);
+
+      // Hide loading screen after all words
+      setTimeout(() => {
+        word3.classList.add('fade-out');
+        setTimeout(() => {
+          loaderScreen.classList.add('hidden');
+          document.body.style.overflow = 'auto';
+        }, 800);
+      }, 4100);
+    });
   </script>
 </body>
+
 </html>

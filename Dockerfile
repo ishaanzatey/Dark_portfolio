@@ -12,7 +12,7 @@ ENV LC_ALL=C.UTF-8
 WORKDIR /usr/share/nginx/html
 
 # Copy the HTML file and assets
-COPY nnn.html index.html
+COPY lucavolino_inspired_portfolio.html index.html
 COPY images/ ./images/
 COPY assets/ ./assets/
 
