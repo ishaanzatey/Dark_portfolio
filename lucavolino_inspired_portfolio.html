@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
   <style>
-    /* Reset and Base Styles */
     * {
       margin: 0;
       padding: 0;
@@ -20,10 +20,8 @@
       --bg-secondary: #111111;
       --text-primary: #ffffff;
       --text-secondary: #a0a0a0;
-      --accent: #ffffff;
-      --hover-accent: #007aff;
       --border-color: #1a1a1a;
-      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition: all 0.3s ease;
     }
 
     html {
@@ -36,80 +34,7 @@
       color: var(--text-primary);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
-      cursor: none;
-    }
-
-    /* Custom Cursor */
-    .cursor {
-      width: 20px;
-      height: 20px;
-      border: 2px solid var(--text-primary);
-      border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 9999;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-      transform: translate(-50%, -50%);
-      mix-blend-mode: difference;
-    }
-
-    .cursor-dot {
-      width: 6px;
-      height: 6px;
-      background: var(--text-primary);
-      border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
-      mix-blend-mode: difference;
-    }
-
-    .cursor.hover {
-      transform: translate(-50%, -50%) scale(1.5);
-      border-color: var(--hover-accent);
-    }
-
-    /* Loading Screen */
-    .loader {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: var(--bg-primary);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 10000;
-      transition: opacity 0.5s ease, visibility 0.5s ease;
-    }
-
-    .loader.hidden {
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    .loader-text {
-      font-size: 14px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 0.5; }
-      50% { opacity: 1; }
-    }
-
-    /* Typography */
-    h1, h2, h3, h4 {
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
     }
 
     /* Top Tagline */
@@ -125,8 +50,7 @@
       letter-spacing: 0.1em;
       text-transform: lowercase;
       z-index: 1000;
-      background: transparent;
-      transition: var(--transition);
+      pointer-events: none;
     }
 
     /* Navigation */
@@ -140,7 +64,6 @@
       justify-content: space-between;
       align-items: center;
       z-index: 999;
-      transition: var(--transition);
     }
 
     .nav-links {
@@ -171,23 +94,16 @@
       transition: width 0.3s ease;
     }
 
-    .nav-links a:hover {
-      color: var(--text-primary);
-    }
-
-    .nav-links a:hover::after {
-      width: 100%;
-    }
-
+    .nav-links a:hover,
     .nav-links a.active {
       color: var(--text-primary);
     }
 
+    .nav-links a:hover::after,
     .nav-links a.active::after {
       width: 100%;
     }
 
-    /* Social Links */
     .social-links {
       display: flex;
       gap: 20px;
@@ -225,7 +141,6 @@
       line-height: 1.1;
       margin-bottom: 40px;
       letter-spacing: -0.04em;
-      color: var(--text-primary);
     }
 
     .hero .intro {
@@ -261,7 +176,6 @@
       text-transform: lowercase;
       letter-spacing: 0.1em;
       transition: var(--transition);
-      cursor: pointer;
     }
 
     .cta-button:hover {
@@ -307,17 +221,8 @@
       align-items: center;
       gap: 60px;
       flex-wrap: wrap;
-    }
-
-    .trusted-logo {
-      opacity: 0.4;
-      transition: var(--transition);
-      filter: grayscale(100%);
-    }
-
-    .trusted-logo:hover {
-      opacity: 1;
-      filter: grayscale(0%);
+      font-size: 18px;
+      color: var(--text-secondary);
     }
 
     /* Section Styles */
@@ -331,6 +236,14 @@
       margin-bottom: 80px;
     }
 
+    .section-eyebrow {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
     .section-title {
       font-size: clamp(32px, 5vw, 64px);
       font-weight: 700;
@@ -338,11 +251,214 @@
       letter-spacing: -0.03em;
     }
 
-    .section-description {
+    .section-subtitle {
       font-size: 18px;
       color: var(--text-secondary);
       max-width: 700px;
       line-height: 1.7;
+    }
+
+    /* About Section */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 80px;
+      align-items: center;
+      margin-bottom: 60px;
+    }
+
+    .about-image {
+      width: 100%;
+      height: 400px;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .profile-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-text h3 {
+      font-size: 32px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .about-text p {
+      font-size: 17px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .resume-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 20px;
+    }
+
+    .resume-button:hover {
+      border-color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-top: 60px;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 48px;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .stat-label {
+      font-size: 16px;
+      color: var(--text-secondary);
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+      margin-top: 60px;
+    }
+
+    .skill-card {
+      background: var(--bg-secondary);
+      padding: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+
+    .skill-card:hover {
+      border-color: var(--text-primary);
+      transform: translateY(-5px);
+    }
+
+    .skill-image {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--border-color);
+    }
+
+    .skill-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .skill-card h4 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .skill-card p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Certifications Grid */
+    .certifications-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      margin-top: 60px;
+    }
+
+    .certification-card {
+      background: var(--bg-secondary);
+      padding: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      transition: var(--transition);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .certification-card:hover {
+      border-color: var(--text-primary);
+      transform: translateY(-5px);
+    }
+
+    .certification-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 20px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .certification-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .certification-card h4 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .certification-issuer {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .certification-date {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .certification-description {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .certification-credential {
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding: 4px 12px;
+      background: var(--bg-primary);
+      border-radius: 4px;
+      display: inline-block;
     }
 
     /* Works Grid */
@@ -357,52 +473,30 @@
       cursor: pointer;
       transition: var(--transition);
       border: 1px solid transparent;
-      padding: 20px;
-      border-radius: 4px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .work-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
-      transition: left 0.6s ease;
-    }
-
-    .work-card:hover::before {
-      left: 100%;
     }
 
     .work-card:hover {
       border-color: var(--border-color);
-      transform: translateY(-8px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
     }
 
     .work-image {
       width: 100%;
       height: 300px;
       background: var(--bg-secondary);
-      border-radius: 4px;
+      border-radius: 8px;
       margin-bottom: 20px;
       overflow: hidden;
-      position: relative;
     }
 
     .work-image img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: transform 0.6s ease;
     }
 
     .work-card:hover .work-image img {
-      transform: scale(1.15);
+      transform: scale(1.05);
     }
 
     .work-category {
@@ -477,52 +571,6 @@
       line-height: 1.7;
     }
 
-    /* Lab Section */
-    .lab-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 40px;
-      margin-top: 60px;
-    }
-
-    /* Awards Section */
-    .awards-section {
-      padding: 120px 40px;
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .awards-content {
-      max-width: 1400px;
-      margin: 0 auto;
-    }
-
-    .awards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 40px;
-      margin-top: 60px;
-    }
-
-    .award-item {
-      text-align: center;
-      padding: 30px;
-    }
-
-    .award-name {
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-secondary);
-      margin-bottom: 10px;
-    }
-
-    .award-count {
-      font-size: 48px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
     /* Contact Section */
     .contact-section {
       padding: 120px 40px;
@@ -538,6 +586,28 @@
 
     .contact-cta {
       margin-top: 40px;
+    }
+
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 16px;
+      transition: var(--transition);
+    }
+
+    .contact-item:hover {
+      color: var(--text-primary);
     }
 
     /* Footer */
@@ -591,23 +661,7 @@
       color: var(--text-secondary);
     }
 
-    /* Animations */
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .fade-in {
-      animation: fadeInUp 0.8s ease-out;
-    }
-
-    /* Modal Styles */
+    /* Modal */
     .modal {
       display: none;
       position: fixed;
@@ -628,7 +682,9 @@
     .modal-content {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 60px 0;
+      background: var(--bg-secondary);
+      border-radius: 8px;
+      padding: 60px;
     }
 
     .modal-header {
@@ -638,17 +694,145 @@
       margin-bottom: 40px;
     }
 
+    .modal-title {
+      font-size: 32px;
+      font-weight: 600;
+    }
+
     .modal-close {
       background: none;
       border: none;
       color: var(--text-secondary);
-      font-size: 24px;
+      font-size: 32px;
       cursor: pointer;
       transition: var(--transition);
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .modal-close:hover {
       color: var(--text-primary);
+    }
+
+    .modal-body {
+      color: var(--text-secondary);
+    }
+
+    .project-detail-image {
+      width: 100%;
+      height: 300px;
+      background: var(--bg-primary);
+      border-radius: 8px;
+      margin-bottom: 30px;
+      overflow: hidden;
+    }
+
+    .project-detail-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .project-tags {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .project-tag {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .project-description {
+      font-size: 18px;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    .project-features h4 {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 15px;
+    }
+
+    .project-features ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .project-features li {
+      padding: 10px 0;
+      font-size: 16px;
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .project-features li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--text-primary);
+    }
+
+    .project-links {
+      display: flex;
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .resume-viewer {
+      background: var(--bg-primary);
+      padding: 40px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+
+    .resume-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .download-btn {
+      padding: 12px 24px;
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: 500;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .download-btn:hover {
+      opacity: 0.8;
+    }
+
+    /* Fade in animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* Responsive */
@@ -670,99 +854,26 @@
         padding: 80px 20px;
       }
 
-      .trusted-section,
-      .awards-section,
-      .contact-section,
-      .footer {
-        padding: 60px 20px;
-      }
-
-      .process-grid {
+      .about-content {
         grid-template-columns: 1fr;
-        gap: 40px;
       }
 
-      .works-grid,
-      .lab-grid {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid,
+      .process-grid {
         grid-template-columns: 1fr;
       }
 
       .footer-content {
         grid-template-columns: repeat(2, 1fr);
-        gap: 40px;
       }
 
-      .social-links {
-        flex-direction: column;
-        gap: 10px;
+      .modal-content {
+        padding: 30px 20px;
       }
-    }
-
-    /* Smooth scroll reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(50px);
-      transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Smooth scrolling enhancement */
-    html {
-      scroll-padding-top: 100px;
-    }
-
-    /* Nav link underline animation */
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0;
-      height: 1px;
-      background: var(--text-primary);
-      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    /* Process item hover */
-    .process-item {
-      transition: transform 0.3s ease;
-    }
-
-    .process-item:hover {
-      transform: translateY(-5px);
-    }
-
-    /* Enhanced CTA buttons */
-    .cta-button {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .cta-button::before {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 0;
-      height: 0;
-      border-radius: 50%;
-      background: var(--text-primary);
-      transform: translate(-50%, -50%);
-      transition: width 0.6s ease, height 0.6s ease;
-    }
-
-    .cta-button:hover::before {
-      width: 300px;
-      height: 300px;
-    }
-
-    .cta-button span {
-      position: relative;
-      z-index: 1;
     }
   </style>
 </head>
@@ -775,7 +886,8 @@
     <ul class="nav-links">
       <li><a href="#work" data-section="work">Work</a></li>
       <li><a href="#about" data-section="about">About</a></li>
-      <li><a href="#lab" data-section="lab">Lab</a></li>
+      <li><a href="#skills" data-section="skills">Expertise</a></li>
+      <li><a href="#certifications" data-section="certifications">Certifications</a></li>
       <li><a href="#contact" data-section="contact">Contact me</a></li>
     </ul>
     <ul class="social-links">
@@ -784,22 +896,13 @@
     </ul>
   </nav>
 
-  <!-- Loading Screen -->
-  <div class="loader" id="loader">
-    <div class="loader-text">Loading</div>
-  </div>
-
-  <!-- Custom Cursor -->
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-dot" id="cursorDot"></div>
-
   <!-- Hero Section -->
   <section class="hero">
-    <h1 class="fade-in">Crafted Digital Experiences</h1>
-    <div class="intro fade-in">
+    <h1>Crafted Digital Experiences</h1>
+    <div class="intro">
       Hey, I'm Ishan, a Systems Engineer crafting reliable infrastructure and solving complex problems for over 4 years. Specializing in <strong>Infrastructure Automation</strong>, <strong>Cloud Platforms</strong>, and <strong>Site Reliability Engineering</strong>
     </div>
-    <div class="hero-cta fade-in">
+    <div class="hero-cta">
       <a href="#work" class="cta-button">See my works</a>
       <a href="mailto:ishaan.zate@gmail.com" class="cta-button secondary">Send me an email</a>
     </div>
@@ -810,21 +913,21 @@
     <div class="trusted-content">
       <div class="trusted-title">Trusted by innovative companies worldwide</div>
       <div class="trusted-logos">
-        <div class="trusted-logo">CGI</div>
-        <div class="trusted-logo">Accenture</div>
-        <div class="trusted-logo">Microsoft Azure</div>
+        <div>CGI</div>
+        <div>Accenture</div>
+        <div>Microsoft Azure</div>
       </div>
     </div>
   </section>
 
   <!-- Selected Works Section -->
   <section id="work" class="section">
-    <div class="section-header reveal">
+    <div class="section-header">
       <h2 class="section-title">Selected works</h2>
-      <p class="section-description">Every project starts with understanding the real problem. Here's how I transform infrastructure needs and business goals into reliable systems that deliver results.</p>
+      <p class="section-subtitle">Every project starts with understanding the real problem. Here's how I transform infrastructure needs and business goals into reliable systems that deliver results.</p>
     </div>
     <div class="works-grid">
-      <div class="work-card reveal" onclick="openProjectModal('ecommerce')">
+      <div class="work-card fade-in" onclick="openProjectModal('ecommerce')">
         <div class="work-image">
           <img src="images/ecommerce-icon.png" alt="E-Commerce Platform" onerror="this.style.display='none';">
         </div>
@@ -832,7 +935,7 @@
         <h3 class="work-title">Cloud-Native E-Commerce Platform</h3>
         <p class="work-description">Containerized microservices application using Kubernetes with CI/CD pipeline, achieving 80% reduction in image size and 50% faster deployment</p>
       </div>
-      <div class="work-card reveal" onclick="openProjectModal('automation')">
+      <div class="work-card fade-in" onclick="openProjectModal('automation')">
         <div class="work-image">
           <img src="images/automation-dashboard.png" alt="Automation Dashboard" onerror="this.style.display='none';">
         </div>
@@ -840,7 +943,7 @@
         <h3 class="work-title">Automated Infrastructure Monitoring</h3>
         <p class="work-description">Python-driven disk monitoring tool with API/SMTP alerts, integrated with Rundeck for scheduled health checks, reclaiming 60% of weekly effort</p>
       </div>
-      <div class="work-card reveal" onclick="openProjectModal('analytics')">
+      <div class="work-card fade-in" onclick="openProjectModal('analytics')">
         <div class="work-image">
           <img src="images/analytics-dashboard1.png" alt="Analytics Dashboard" onerror="this.style.display='none';">
         </div>
@@ -856,22 +959,60 @@
 
   <!-- What I Do Section -->
   <section id="about" class="section">
-    <div class="section-header reveal">
+    <div class="section-header">
+      <div class="section-eyebrow">About</div>
+      <h2 class="section-title">Reliability at scale.</h2>
+      <p class="section-subtitle">Results-driven Systems Engineer and Site Reliability Specialist delivering proactive solutions that enhance reliability and optimize resource utilization.</p>
+    </div>
+    <div class="about-content fade-in">
+      <div class="about-image">
+        <img src="images/profile-photo.jpg" alt="Ishan Zatey Profile" class="profile-photo" onerror="this.style.display='none';">
+      </div>
+      <div class="about-text">
+        <h3>Engineering Excellence</h3>
+        <p>I specialize in building and maintaining robust enterprise infrastructure with a focus on automation, monitoring, and incident management. My experience spans across middleware engineering, site reliability, and DevOps practices.</p>
+        <p>Currently working as a Systems Engineer at CGI, I've successfully automated operational workflows across 160+ Linux servers, designed real-time monitoring dashboards, and led resolution efforts during high-severity incidents.</p>
+        <p>My approach combines technical excellence with operational efficiency, always focusing on minimizing downtime and optimizing system performance.</p>
+        <button class="resume-button" onclick="openResumeModal()">
+          <i class="fas fa-file-alt"></i>
+          View Resume
+        </button>
+      </div>
+    </div>
+    <div class="stats fade-in">
+      <div class="stat-item">
+        <span class="stat-number">160+</span>
+        <span class="stat-label">🖥️ Linux Servers Managed</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">60%</span>
+        <span class="stat-label">⚡ Reduction in Manual Effort</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">100%</span>
+        <span class="stat-label">✅ SLA Compliance</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- What I Do Section -->
+  <section id="about" class="section">
+    <div class="section-header">
       <h2 class="section-title">What do I do and how?</h2>
-      <p class="section-description">My engineering process combines strategic thinking with hands-on execution. Every project starts with understanding the real problem, then moves through structured phases to deliver solutions that work.</p>
+      <p class="section-subtitle">My engineering process combines strategic thinking with hands-on execution. Every project starts with understanding the real problem, then moves through structured phases to deliver solutions that work.</p>
     </div>
     <div class="process-grid">
-      <div class="process-item reveal">
+      <div class="process-item fade-in">
         <div class="process-number">01.</div>
         <h3 class="process-title">Learn</h3>
         <p class="process-description">Deep dive into infrastructure needs, business goals, and technical constraints through research, analysis, and stakeholder interviews.</p>
       </div>
-      <div class="process-item reveal">
+      <div class="process-item fade-in">
         <div class="process-number">02.</div>
         <h3 class="process-title">Plan</h3>
         <p class="process-description">Create architecture designs, automation workflows, and infrastructure plans that align with your objectives and operational requirements.</p>
       </div>
-      <div class="process-item reveal">
+      <div class="process-item fade-in">
         <div class="process-number">03.</div>
         <h3 class="process-title">Implement</h3>
         <p class="process-description">Build reliable infrastructure and automation, validated through testing and monitoring to ensure optimal performance and reliability.</p>
@@ -879,70 +1020,110 @@
     </div>
   </section>
 
-  <!-- Lab Section -->
-  <section id="lab" class="section">
-    <div class="section-header reveal">
-      <h2 class="section-title">Engineering Lab</h2>
-      <p class="section-description">Beyond client work, I explore new technologies and automation patterns through personal experiments. These projects let me push boundaries, test concepts, and solve problems that spark my curiosity.</p>
+  <!-- Skills Section -->
+  <section id="skills" class="section">
+    <div class="section-header">
+      <div class="section-eyebrow">Expertise</div>
+      <h2 class="section-title">Advanced capabilities.</h2>
+      <p class="section-subtitle">Comprehensive technical expertise across modern infrastructure, automation tools, and cloud platforms.</p>
     </div>
-    <div class="lab-grid">
-      <div class="work-card reveal">
-        <div class="work-image">
-          <img src="images/automation-icon.png" alt="Infrastructure Automation" onerror="this.style.display='none';">
+    <div class="skills-grid">
+      <div class="skill-card fade-in">
+        <div class="skill-image">
+          <img src="images/infrastructure-icon.png" alt="Infrastructure & Automation" onerror="this.style.display='none';">
         </div>
-        <div class="work-category">Infrastructure</div>
-        <h3 class="work-title">Infrastructure Automation Tools</h3>
-        <p class="work-description">Python scripts and Ansible playbooks for automating common infrastructure tasks and server management workflows</p>
+        <h4>Infrastructure & Automation</h4>
+        <p>Linux servers, Shell scripting, Python automation, Ansible, Terraform, and Rundeck for streamlined operations.</p>
       </div>
-      <div class="work-card reveal">
-        <div class="work-image">
-          <img src="images/monitoring-icon.png" alt="Monitoring Solutions" onerror="this.style.display='none';">
+      <div class="skill-card fade-in">
+        <div class="skill-image">
+          <img src="images/cloud-icon.png" alt="Cloud & Containers" onerror="this.style.display='none';">
         </div>
-        <div class="work-category">Monitoring</div>
-        <h3 class="work-title">Custom Monitoring Solutions</h3>
-        <p class="work-description">Custom Prometheus exporters and Grafana dashboards for specialized monitoring scenarios</p>
+        <h4>Cloud & Containers</h4>
+        <p>AWS, Azure, Docker, Kubernetes, OpenShift for scalable and resilient cloud-native solutions.</p>
       </div>
-      <div class="work-card reveal">
-        <div class="work-image">
-          <img src="images/cloud-icon.png" alt="Cloud Experiments" onerror="this.style.display='none';">
+      <div class="skill-card fade-in">
+        <div class="skill-image">
+          <img src="images/monitoring-icon.png" alt="Monitoring & Observability" onerror="this.style.display='none';">
         </div>
-        <div class="work-category">Cloud</div>
-        <h3 class="work-title">Cloud Architecture Experiments</h3>
-        <p class="work-description">Exploring serverless architectures, container orchestration patterns, and multi-cloud strategies</p>
+        <h4>Monitoring & Observability</h4>
+        <p>Prometheus, Grafana, Dynatrace, ELK Stack, Splunk for comprehensive system visibility and performance tracking.</p>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-image">
+          <img src="images/devops-icon.png" alt="DevOps & CI/CD" onerror="this.style.display='none';">
+        </div>
+        <h4>DevOps & CI/CD</h4>
+        <p>Jenkins, Git, GitLab, Helm for continuous integration, deployment, and version control excellence.</p>
       </div>
     </div>
   </section>
 
-  <!-- Awards Section -->
-  <section class="awards-section">
-    <div class="awards-content">
-      <div class="section-header reveal">
-        <h2 class="section-title">Certifications</h2>
-        <p class="section-description">Professional certifications that validate my technical skills and commitment to continuous learning.</p>
+  <!-- Certifications Section -->
+  <section id="certifications" class="section">
+    <div class="section-header">
+      <div class="section-eyebrow">Certifications</div>
+      <h2 class="section-title">Validated expertise.</h2>
+      <p class="section-subtitle">Professional certifications that validate my technical skills and commitment to continuous learning.</p>
+    </div>
+    <div class="certifications-grid">
+      <div class="certification-card fade-in" data-cert-url="https://learn.microsoft.com/en-gb/users/surendrazateyishan-9749/credentials/38130f7d164b938c">
+        <div class="certification-icon">
+          <img src="images/az-900.png" alt="AZ-900 Icon">
+        </div>
+        <h4>Microsoft Certified: Azure Fundamentals (AZ-900)</h4>
+        <div class="certification-issuer">Microsoft</div>
+        <div class="certification-date">Issued: 2023</div>
+        <p class="certification-description">Demonstrates foundational knowledge of Microsoft Azure cloud concepts, services, workloads, security, and pricing.</p>
+        <div class="certification-credential">Credential ID: AZ-900</div>
       </div>
-      <div class="awards-grid">
-        <div class="award-item reveal">
-          <div class="award-name">Microsoft Azure</div>
-          <div class="award-count">3</div>
+      <div class="certification-card fade-in" data-cert-url="https://learn.microsoft.com/en-gb/users/surendrazateyishan-9749/credentials/439204becadc7d8e">
+        <div class="certification-icon">
+          <img src="images/ai-900.png" alt="AI-900 Icon">
         </div>
-        <div class="award-item reveal">
-          <div class="award-name">Infrastructure</div>
-          <div class="award-count">160+</div>
+        <h4>Microsoft Certified: Azure AI Fundamentals (AI-900)</h4>
+        <div class="certification-issuer">Microsoft</div>
+        <div class="certification-date">Issued: 2023</div>
+        <p class="certification-description">Validates understanding of AI and machine learning concepts and how to implement them using Azure AI services.</p>
+        <div class="certification-credential">Credential ID: AI-900</div>
+      </div>
+      <div class="certification-card fade-in" data-cert-url="https://learn.microsoft.com/en-gb/users/surendrazateyishan-9749/credentials/264dbaa98d3b43bf">
+        <div class="certification-icon">
+          <img src="images/az-104.png" alt="AZ-104 Icon">
         </div>
-        <div class="award-item reveal">
-          <div class="award-name">Automation</div>
-          <div class="award-count">60%</div>
-        </div>
+        <h4>Microsoft Certified: Azure Administrator Associate (AZ-104)</h4>
+        <div class="certification-issuer">Microsoft</div>
+        <div class="certification-date">Issued: 2024</div>
+        <p class="certification-description">Validates skills in implementing, managing, and monitoring Microsoft Azure environments including compute, storage, identity, and networking.</p>
+        <div class="certification-credential">Credential ID: AZ-104</div>
       </div>
     </div>
   </section>
 
   <!-- Contact Section -->
   <section id="contact" class="contact-section">
-    <h2 class="contact-title reveal">Ready to start your next project?</h2>
-    <p class="section-description reveal" style="max-width: 600px; margin: 0 auto;">Let's create something reliable together</p>
-    <div class="contact-cta reveal">
+    <h2 class="contact-title">Ready to start your next project?</h2>
+    <p class="section-subtitle" style="max-width: 600px; margin: 0 auto;">Let's create something reliable together</p>
+    <div class="contact-cta">
       <a href="mailto:ishaan.zate@gmail.com" class="cta-button">Get in touch</a>
+    </div>
+    <div class="contact-info">
+      <a href="mailto:ishaan.zate@gmail.com" class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <span>ishaan.zate@gmail.com</span>
+      </a>
+      <a href="tel:+919284246581" class="contact-item">
+        <i class="fas fa-phone"></i>
+        <span>+91 9284246581</span>
+      </a>
+      <a href="https://www.linkedin.com/in/ishan-zatey/" target="_blank" class="contact-item">
+        <i class="fab fa-linkedin"></i>
+        <span>LinkedIn</span>
+      </a>
+      <a href="https://github.com/ishaanzatey" target="_blank" class="contact-item">
+        <i class="fab fa-github"></i>
+        <span>GitHub</span>
+      </a>
     </div>
   </section>
 
@@ -955,7 +1136,7 @@
           <li><a href="#about">about</a></li>
           <li><a href="#work">works</a></li>
           <li><a href="#contact">contact</a></li>
-          <li><a href="#lab">lab</a></li>
+          <li><a href="#skills">expertise</a></li>
         </ul>
       </div>
       <div class="footer-column">
@@ -988,10 +1169,58 @@
   <div id="projectModal" class="modal">
     <div class="modal-content">
       <div class="modal-header">
-        <h2 id="modalTitle"></h2>
+        <h2 class="modal-title" id="modalTitle">Project Details</h2>
         <button class="modal-close" onclick="closeModal()">&times;</button>
       </div>
-      <div id="modalBody"></div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Resume Modal -->
+  <div id="resumeModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Resume - Ishan Zatey</h2>
+        <button class="modal-close" onclick="closeModal('resumeModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="resume-viewer">
+          <h3>📄 Ishan Zatey - Systems Engineer</h3>
+          <div style="margin-top: 30px;">
+            <h4 style="font-size: 18px; margin-bottom: 15px; color: var(--text-primary);">Professional Summary</h4>
+            <p style="margin-bottom: 20px;">Systems Engineer and Site Reliability Specialist with 4 years of experience in enterprise infrastructure management, automation, and DevOps practices.</p>
+            
+            <h4 style="font-size: 18px; margin-bottom: 15px; color: var(--text-primary); margin-top: 30px;">Experience</h4>
+            <p style="margin-bottom: 10px;"><strong>CGI - Systems Engineer</strong> (Current)</p>
+            <ul style="list-style: none; padding-left: 20px; margin-bottom: 20px;">
+              <li>• Leading infrastructure automation initiatives</li>
+              <li>• Managing enterprise-scale systems</li>
+            </ul>
+            
+            <p style="margin-bottom: 10px;"><strong>Accenture - Software Analyst</strong> (Oct 2021 - Jul 2025)</p>
+            <ul style="list-style: none; padding-left: 20px; margin-bottom: 20px;">
+              <li>• Automated operational workflows across 160+ Linux servers</li>
+              <li>• Designed real-time monitoring dashboards</li>
+              <li>• Led high-severity incident resolution efforts</li>
+              <li>• Achieved 60% reduction in manual operational effort</li>
+            </ul>
+            
+            <h4 style="font-size: 18px; margin-bottom: 15px; color: var(--text-primary); margin-top: 30px;">Core Competencies</h4>
+            <ul style="list-style: none; padding-left: 20px;">
+              <li>• Infrastructure & Automation: Linux, Python, Ansible, Terraform</li>
+              <li>• Cloud & Containers: AWS, Azure, Docker, Kubernetes, OpenShift</li>
+              <li>• Monitoring & Observability: Prometheus, Grafana, Dynatrace, ELK Stack</li>
+              <li>• DevOps & CI/CD: Jenkins, Git, GitLab, Helm</li>
+            </ul>
+          </div>
+        </div>
+        <div class="resume-actions">
+          <button class="download-btn" onclick="downloadResume()">
+            <i class="fas fa-download"></i>
+            Download PDF
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1002,34 +1231,41 @@
         title: 'Cloud-Native E-Commerce Platform',
         category: 'E-Commerce',
         image: 'images/ecommerce-icon.png',
+        tags: ['Kubernetes', 'Docker', 'Microservices', 'CI/CD', 'AWS'],
         description: 'A fully containerized e-commerce platform built with microservices architecture, featuring automated deployment pipelines and scalable infrastructure. The platform handles high traffic loads while maintaining optimal performance and reliability.',
         features: [
           'Containerized microservices architecture using Docker and Kubernetes',
           'Automated CI/CD pipeline with Jenkins and GitLab',
+          'Multi-stage deployment with staging and production environments',
           '80% reduction in Docker image size through optimization',
           '50% faster deployment times with parallel processing',
           'Auto-scaling based on traffic patterns and resource utilization',
-          'Comprehensive monitoring and logging with Prometheus and Grafana'
+          'Comprehensive monitoring and logging with Prometheus and Grafana',
+          'Secure API gateway with rate limiting and authentication'
         ]
       },
       automation: {
         title: 'Automated Infrastructure Monitoring',
         category: 'Automation',
         image: 'images/automation-dashboard.png',
+        tags: ['Python', 'Rundeck', 'Automation', 'Monitoring', 'API'],
         description: 'An intelligent monitoring system that proactively tracks server health, disk usage, and system performance across 160+ Linux servers. Features automated alerting and self-healing capabilities.',
         features: [
           'Python-based monitoring agents across 160+ Linux servers',
           'Real-time disk usage monitoring with predictive analytics',
           'Automated alert system via API and SMTP notifications',
           'Integration with Rundeck for scheduled health checks',
+          'Self-healing capabilities for common system issues',
           '60% reduction in manual operational effort',
-          'Custom dashboards for infrastructure visibility'
+          'Custom dashboards for infrastructure visibility',
+          'Historical data analysis and trend reporting'
         ]
       },
       analytics: {
         title: 'Real-time Performance Dashboards',
         category: 'Analytics',
         image: 'images/analytics-dashboard1.png',
+        tags: ['Dynatrace', 'Grafana', 'Kibana', 'Analytics', 'Monitoring'],
         description: 'Comprehensive performance monitoring dashboards providing real-time insights into system health, application performance, and infrastructure metrics. Enables proactive incident management and optimization.',
         features: [
           'Real-time performance monitoring with Dynatrace integration',
@@ -1037,12 +1273,14 @@
           'Log analysis and visualization using Kibana and ELK Stack',
           'Automated alerting for performance anomalies',
           '40% reduction in Mean Time to Recovery (MTTR)',
-          'Predictive analytics for capacity planning'
+          'Predictive analytics for capacity planning',
+          'Cross-platform monitoring for hybrid environments',
+          'Executive reporting with KPI tracking and SLA compliance'
         ]
       }
     };
 
-    // Smooth scroll and active nav
+    // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
         e.preventDefault();
@@ -1064,158 +1302,19 @@
     }
 
     // Scroll reveal
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    };
-
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('active');
+          entry.target.classList.add('visible');
         }
       });
-    }, observerOptions);
+    }, { threshold: 0.1 });
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-    // Loading screen
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        document.getElementById('loader').classList.add('hidden');
-        document.body.style.cursor = 'none';
-      }, 800);
-    });
-
-    // Custom Cursor
-    const cursor = document.getElementById('cursor');
-    const cursorDot = document.getElementById('cursorDot');
-    let mouseX = 0, mouseY = 0;
-    let cursorX = 0, cursorY = 0;
-
-    document.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      
-      cursorDot.style.left = mouseX + 'px';
-      cursorDot.style.top = mouseY + 'px';
-    });
-
-    // Smooth cursor follow with easing
-    function animateCursor() {
-      cursorX += (mouseX - cursorX) * 0.1;
-      cursorY += (mouseY - cursorY) * 0.1;
-      
-      cursor.style.left = cursorX + 'px';
-      cursor.style.top = cursorY + 'px';
-      
-      requestAnimationFrame(animateCursor);
-    }
-    animateCursor();
-
-    // Cursor hover effects
-    const interactiveElements = document.querySelectorAll('a, button, .work-card, .cta-button');
-    interactiveElements.forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        cursor.classList.add('hover');
-        cursor.style.transform = 'translate(-50%, -50%) scale(1.5)';
-      });
-      el.addEventListener('mouseleave', () => {
-        cursor.classList.remove('hover');
-        cursor.style.transform = 'translate(-50%, -50%) scale(1)';
-      });
-    });
-
-    // Disable custom cursor on mobile
-    if (window.innerWidth < 768) {
-      document.body.style.cursor = 'auto';
-      cursor.style.display = 'none';
-      cursorDot.style.display = 'none';
-    }
-
-    // Parallax effect for hero
+    // Update nav on scroll
     window.addEventListener('scroll', () => {
-      const scrolled = window.pageYOffset;
-      const hero = document.querySelector('.hero');
-      if (hero) {
-        hero.style.transform = `translateY(${scrolled * 0.3}px)`;
-        hero.style.opacity = 1 - scrolled / 500;
-      }
-    });
-
-    // Enhanced work card hover with image zoom
-    document.querySelectorAll('.work-card').forEach(card => {
-      const img = card.querySelector('.work-image img');
-      card.addEventListener('mouseenter', () => {
-        if (img) img.style.transform = 'scale(1.1)';
-      });
-      card.addEventListener('mouseleave', () => {
-        if (img) img.style.transform = 'scale(1)';
-      });
-    });
-
-    // Text reveal animation for hero
-    const heroTexts = document.querySelectorAll('.hero h1, .hero .intro');
-    heroTexts.forEach((text, index) => {
-      text.style.opacity = '0';
-      text.style.transform = 'translateY(30px)';
-      setTimeout(() => {
-        text.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
-        text.style.opacity = '1';
-        text.style.transform = 'translateY(0)';
-      }, 300 + index * 200);
-    });
-
-    // Modal functionality
-    function openProjectModal(projectId) {
-      const modal = document.getElementById('projectModal');
-      const modalTitle = document.getElementById('modalTitle');
-      const modalBody = document.getElementById('modalBody');
-      const project = projectData[projectId];
-
-      modalTitle.textContent = project.title;
-      modalBody.innerHTML = `
-        <div style="margin-top: 40px;">
-          <div class="work-category">${project.category}</div>
-          <p style="font-size: 18px; color: var(--text-secondary); line-height: 1.8; margin: 20px 0;">
-            ${project.description}
-          </p>
-          <h3 style="font-size: 24px; margin: 40px 0 20px;">Key Features:</h3>
-          <ul style="list-style: none; padding: 0;">
-            ${project.features.map(feature => `
-              <li style="padding: 10px 0; border-bottom: 1px solid var(--border-color); color: var(--text-secondary);">
-                ${feature}
-              </li>
-            `).join('')}
-          </ul>
-        </div>
-      `;
-      modal.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal() {
-      document.getElementById('projectModal').classList.remove('active');
-      document.body.style.overflow = 'auto';
-    }
-
-    // Close modal on outside click
-    document.getElementById('projectModal').addEventListener('click', function(e) {
-      if (e.target === this) {
-        closeModal();
-      }
-    });
-
-    // Close modal on Escape key
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') {
-        closeModal();
-      }
-    });
-
-    // Scroll to update active nav
-    window.addEventListener('scroll', () => {
-      const sections = ['work', 'about', 'lab', 'contact'];
+      const sections = ['work', 'about', 'skills', 'certifications', 'contact'];
       const scrollPos = window.scrollY + 200;
 
       sections.forEach(section => {
@@ -1226,6 +1325,116 @@
           if (scrollPos >= top && scrollPos < bottom) {
             updateActiveNav(section);
           }
+        }
+      });
+    });
+
+    // Counter animation for stats
+    function animateCounter(element, target, duration = 2000) {
+      let start = 0;
+      const increment = target / (duration / 16);
+      const timer = setInterval(() => {
+        start += increment;
+        if (start >= target) {
+          clearInterval(timer);
+          start = target;
+        }
+        element.textContent = target > 100 ? Math.floor(start) + '+' : Math.floor(start) + '%';
+      }, 16);
+    }
+
+    const stats = document.querySelector('.stats');
+    if (stats) {
+      const statsObserver = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const numbers = entry.target.querySelectorAll('.stat-number');
+              const targets = [160, 60, 100];
+              numbers.forEach((num, i) => {
+                setTimeout(() => animateCounter(num, targets[i], 1500), i * 200);
+              });
+              statsObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+      statsObserver.observe(stats);
+    }
+
+    // Modal functionality
+    function openProjectModal(projectId) {
+      const modal = document.getElementById('projectModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+      const project = projectData[projectId];
+
+      modalTitle.textContent = project.title;
+      modalBody.innerHTML = `
+        <div class="project-detail-image">
+          <img src="${project.image}" alt="${project.title}" onerror="this.style.display='none';">
+        </div>
+        <div class="project-tags">
+          ${project.tags.map(tag => `<span class="project-tag">${tag}</span>`).join('')}
+        </div>
+        <p class="project-description">${project.description}</p>
+        <div class="project-features">
+          <h4>Key Features & Achievements:</h4>
+          <ul>
+            ${project.features.map(feature => `<li>${feature}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openResumeModal() {
+      const modal = document.getElementById('resumeModal');
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(modalId) {
+      const modal = modalId ? document.getElementById(modalId) : document.querySelector('.modal.active');
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    function downloadResume() {
+      const link = document.createElement("a");
+      link.href = "assets/Ishan_Zate_Resume.pdf";
+      link.download = "Ishan_Zatey_Resume.pdf";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // Close modal on outside click
+    document.querySelectorAll('.modal').forEach(modal => {
+      modal.addEventListener('click', function(e) {
+        if (e.target === this) {
+          closeModal();
+        }
+      });
+    });
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+
+    // Certification click handler
+    document.querySelectorAll('.certification-card').forEach(card => {
+      card.addEventListener('click', function() {
+        const certUrl = this.getAttribute('data-cert-url');
+        if (certUrl) {
+          window.open(certUrl, '_blank', 'noopener,noreferrer');
         }
       });
     });
